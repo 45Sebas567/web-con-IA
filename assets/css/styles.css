@@ -1,0 +1,36 @@
+/* ==========================================================================
+   ESTILOS PERSONALIZADOS - PERÚ ANALIZA
+   Alineado con buenas prácticas de Accesibilidad (WCAG 2.1 AA)
+   ========================================================================== */
+
+/* Focus Visible para alta legibilidad en navegación por teclado */
+:focus-visible {
+    outline: 3px solid #C49A52 !important;
+    outline-offset: 3px !important;
+}
+
+/* Transiciones suaves para tarjetas y elementos interactivos */
+.card-transition {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                opacity 0.3s ease;
+}
+
+/* Ocultar barra de scroll en contenedores desbordados (filtros en móviles) */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Accesibilidad: Respeto estricto a usuarios con preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

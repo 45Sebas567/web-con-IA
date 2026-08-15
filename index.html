@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perú Analiza | Opinión, política y medio ambiente</title>
+    
+    <!-- Meta SEO y Open Graph -->
+    <meta name="description" content="Plataforma académica e institucional dedicada al análisis informado, opinión y diálogo sobre los desafíos políticos, sociales y ambientales del Perú.">
+    <meta name="keywords" content="Perú, análisis político, medio ambiente, sostenibilidad, sociedad, política peruana, investigaciones, podcasts">
+    <meta name="author" content="Perú Analiza">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.peruanaliza.org.pe">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.peruanaliza.org.pe">
+    <meta property="og:title" content="Perú Analiza | Opinión, política y medio ambiente">
+    <meta property="og:description" content="Análisis, opinión y diálogo sobre los desafíos políticos, sociales y ambientales de nuestro país.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            petroleo: '#12343B',
+                            verde: '#285943',
+                            crema: '#F5F1E8',
+                            blanco: '#FFFFFF',
+                            oscuro: '#252525',
+                            dorado: '#C49A52',
+                            'crema-hover': '#EBE5D8'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['"Source Sans 3"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos CSS personalizados -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-brand-crema text-brand-oscuro font-sans antialiased selection:bg-brand-dorado selection:text-white flex flex-col min-h-screen">
+
+    <!-- ENLACE DE ACCESIBILIDAD PARA SALTAR AL CONTENIDO PRINCIPAL -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-50 bg-brand-petroleo text-white px-4 py-2 rounded-md font-medium shadow-lg transition">
+        Saltar al contenido principal
+    </a>
+
+    <!-- ==========================================
+         1. HEADER Y NAVEGACIÓN
+         ========================================== -->
+    <header class="sticky top-0 z-40 bg-brand-petroleo text-white shadow-md border-b border-brand-dorado/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo Institucional -->
+                <a href="#inicio" class="group flex items-center space-x-3 focus:outline-none" aria-label="Perú Analiza - Ir al inicio">
+                    <div class="w-10 h-10 border-2 border-brand-dorado flex items-center justify-center font-serif font-bold text-xl text-brand-dorado group-hover:bg-brand-dorado group-hover:text-brand-petroleo transition-colors duration-300">
+                        PA
+                    </div>
+                    <span class="font-serif text-2xl font-bold tracking-tight text-white group-hover:text-brand-dorado transition-colors">
+                        Perú Analiza
+                    </span>
+                </a>
+
+                <!-- Navegación de Escritorio -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Navegación principal">
+                    <a href="#inicio" class="px-3 py-2 text-sm font-medium hover:text-brand-dorado transition-colors rounded-md">Inicio</a>
+                    <a href="#opinion" class="px-3 py-2 text-sm font-medium hover:text-brand-dorado transition-colors rounded-md">Opinión</a>
+                    <a href="#podcasts" class="px-3 py-2 text-sm font-medium hover:text-brand-dorado transition-colors rounded-md">Podcasts</a>
+                    <a href="#multimedia" class="px-3 py-2 text-sm font-medium hover:text-brand-dorado transition-colors rounded-md">Multimedia</a>
+                    <a href="#nosotros" class="px-3 py-2 text-sm font-medium hover:text-brand-dorado transition-colors rounded-md">Nosotros</a>
+                    <a href="#contacto" class="px-3 py-2 text-sm font-medium hover:text-brand-dorado transition-colors rounded-md">Contacto</a>
+                </nav>
+
+                <!-- Herramientas (Búsqueda y Menú Móvil) -->
+                <div class="flex items-center space-x-3">
+                    <button id="search-btn" type="button" class="p-2 rounded-full hover:bg-white/10 text-gray-200 hover:text-brand-dorado transition-colors focus:outline-none" aria-label="Buscar contenidos">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Botón Menú Hamburguesa Móvil -->
+                    <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-md hover:bg-white/10 text-white focus:outline-none" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú de navegación">
+                        <svg id="menu-icon-open" class="w-6 h-6 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-petroleo border-t border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#inicio" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-brand-dorado">Inicio</a>
+            <a href="#opinion" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-brand-dorado">Opinión</a>
+            <a href="#podcasts" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-brand-dorado">Podcasts</a>
+            <a href="#multimedia" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-brand-dorado">Multimedia</a>
+            <a href="#nosotros" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-brand-dorado">Nosotros</a>
+            <a href="#contacto" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-brand-dorado">Contacto</a>
+        </div>
+    </header>
+
+    <!-- BARRA DE BÚSQUEDA SIMULADA -->
+    <div id="search-bar" class="hidden bg-brand-petroleo/95 border-b border-brand-dorado p-4 text-white">
+        <div class="max-w-3xl mx-auto flex gap-2">
+            <input type="text" id="search-input" placeholder="Buscar por tema, autor o palabra clave..." class="w-full px-4 py-2 bg-white/10 border border-white/20 rounded-md text-white placeholder-gray-300 focus:outline-none focus:border-brand-dorado">
+            <button id="search-submit" type="button" class="bg-brand-dorado text-brand-petroleo font-semibold px-5 py-2 rounded-md hover:bg-yellow-500 transition">Buscar</button>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="main-content" class="flex-grow">
+
+        <!-- ==========================================
+             2. HERO PRINCIPAL
+             ========================================== -->
+        <section id="inicio" class="relative bg-brand-petroleo text-white py-24 lg:py-36 overflow-hidden flex items-center">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Paisaje de los Andes peruanos representando la riqueza natural e histórica del Perú" 
+                     class="w-full h-full object-cover object-center opacity-25">
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-petroleo via-brand-petroleo/90 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <span class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider uppercase bg-brand-dorado/20 text-brand-dorado border border-brand-dorado/30 rounded-full">
+                        Observatorio Institucional
+                    </span>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white">
+                        Ideas que ayudan a comprender el Perú
+                    </h1>
+                    <p class="text-lg sm:text-xl text-gray-200 mb-8 font-light leading-relaxed">
+                        Análisis, opinión y diálogo sobre los desafíos políticos, sociales y ambientales de nuestro país desde una perspectiva rigurosa, independiente y plural.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#opinion" class="inline-flex justify-center items-center px-6 py-3.5 border border-transparent text-base font-semibold rounded-md text-brand-petroleo bg-brand-dorado hover:bg-yellow-500 transition shadow-lg focus:outline-none">
+                            Explorar artículos
+                        </a>
+                        <a href="#podcasts" class="inline-flex justify-center items-center px-6 py-3.5 border border-white/30 text-base font-semibold rounded-md text-white hover:bg-white/10 transition focus:outline-none">
+                            <svg class="w-5 h-5 mr-2 text-brand-dorado" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8n0 4l6-2-6-2z"/>
+                            </svg>
+                            Escuchar podcast
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. SECCIÓN DE PRESENTACIÓN
+             ========================================== -->
+        <section class="py-16 sm:py-20 bg-brand-crema border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <div class="lg:col-span-7">
+                        <span class="text-brand-verde font-semibold text-sm uppercase tracking-wider block mb-2">Nuestra Propuesta</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-petroleo mb-6">
+                            Comprender para transformar
+                        </h2>
+                        <div class="space-y-4 text-gray-700 text-base sm:text-lg leading-relaxed">
+                            <p>
+                                <strong>Perú Analiza</strong> es una iniciativa independiente dedicada a la generación y difusión de análisis rigurosos sobre las dinámicas políticas, los conflictos socioambientales y las políticas públicas en el territorio peruano. Buscamos tender puentes entre la investigación académica y la ciudadanía.
+                            </p>
+                            <p>
+                                Creemos firmemente que una ciudadanía informada es la base fundamental para fortalecer la democracia y garantizar un desarrollo sostenible. A través de nuestros artículos, podcasts y recursos visuales, promovemos un espacio de reflexión crítica, plural y libre de dogmatismos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Indicadores Visuales -->
+                    <div class="lg:col-span-5 grid grid-cols-1 gap-6 sm:grid-cols-3 lg:grid-cols-1">
+                        <div class="p-6 bg-white rounded-lg shadow-sm border-l-4 border-brand-dorado flex items-center justify-between">
+                            <div>
+                                <div class="font-serif text-3xl font-bold text-brand-petroleo">+120</div>
+                                <div class="text-sm text-gray-600 font-medium">Artículos publicados</div>
+                            </div>
+                            <svg class="w-10 h-10 text-brand-dorado/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                        </div>
+
+                        <div class="p-6 bg-white rounded-lg shadow-sm border-l-4 border-brand-verde flex items-center justify-between">
+                            <div>
+                                <div class="font-serif text-3xl font-bold text-brand-petroleo">45</div>
+                                <div class="text-sm text-gray-600 font-medium">Conversaciones grabadas</div>
+                            </div>
+                            <svg class="w-10 h-10 text-brand-verde/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                        </div>
+
+                        <div class="p-6 bg-white rounded-lg shadow-sm border-l-4 border-brand-petroleo flex items-center justify-between">
+                            <div>
+                                <div class="font-serif text-3xl font-bold text-brand-petroleo">18</div>
+                                <div class="text-sm text-gray-600 font-medium">Investigaciones especiales</div>
+                            </div>
+                            <svg class="w-10 h-10 text-brand-petroleo/40" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4 Y 5. SECCIÓN DE ARTÍCULOS Y FILTRADO
+             ========================================== -->
+        <section id="opinion" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 border-b border-gray-200 pb-6">
+                    <div>
+                        <span class="text-brand-verde font-semibold text-sm uppercase tracking-wider block mb-2">Publicaciones</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-petroleo">Últimos análisis</h2>
+                    </div>
+                    <p class="text-gray-600 text-sm mt-2 md:mt-0 max-w-md">
+                        Perspectivas fundamentadas sobre el devenir político, institucional y ecológico de nuestras regiones.
+                    </p>
+                </div>
+
+                <!-- Botones de Filtro -->
+                <div class="flex items-center space-x-2 overflow-x-auto pb-4 mb-8 no-scrollbar" role="tablist" aria-label="Categorías de análisis">
+                    <button type="button" data-filter="todos" class="filter-btn active px-4 py-2 text-sm font-medium rounded-full bg-brand-petroleo text-white transition focus:outline-none" role="tab" aria-selected="true">
+                        Todos
+                    </button>
+                    <button type="button" data-filter="politica" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition focus:outline-none" role="tab" aria-selected="false">
+                        Política
+                    </button>
+                    <button type="button" data-filter="medio-ambiente" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition focus:outline-none" role="tab" aria-selected="false">
+                        Medio Ambiente
+                    </button>
+                    <button type="button" data-filter="sociedad" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition focus:outline-none" role="tab" aria-selected="false">
+                        Sociedad
+                    </button>
+                    <button type="button" data-filter="economia" class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition focus:outline-none" role="tab" aria-selected="false">
+                        Economía
+                    </button>
+                </div>
+
+                <!-- Grid de Tarjetas -->
+                <div id="articles-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. SECCIÓN DE PODCAST
+             ========================================== -->
+        <section id="podcasts" class="py-16 sm:py-24 bg-brand-petroleo text-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-brand-dorado font-semibold text-sm uppercase tracking-wider block mb-2">Audio & Diálogo</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">Conversaciones que importan</h2>
+                    <p class="text-gray-300 text-base sm:text-lg">
+                        Escucha a especialistas, académicos y líderes comunitarios analizando la coyuntura nacional.
+                    </p>
+                </div>
+
+                <div id="podcasts-container" class="space-y-6"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. SECCIÓN MULTIMEDIA (GALLERY & LIGHTBOX)
+             ========================================== -->
+        <section id="multimedia" class="py-16 sm:py-24 bg-brand-crema">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-brand-verde font-semibold text-sm uppercase tracking-wider block mb-2">Registro Visual</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-petroleo mb-4">Perú en imágenes</h2>
+                    <p class="text-gray-600">
+                        Fotografías y documentación de la diversidad geográfica, cultural y social del país.
+                    </p>
+                </div>
+
+                <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- LIGHTBOX COMPONENT -->
+        <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+            <div class="relative max-w-4xl w-full bg-brand-petroleo rounded-lg overflow-hidden shadow-2xl border border-white/10">
+                <button id="lightbox-close" type="button" class="absolute top-4 right-4 z-10 text-white bg-black/50 hover:bg-black/80 rounded-full p-2 transition focus:outline-none" aria-label="Cerrar imagen ampliada">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+                <div class="p-2">
+                    <img id="lightbox-img" src="" alt="" class="w-full h-auto max-h-[70vh] object-contain rounded">
+                </div>
+                <div class="p-6 bg-brand-petroleo text-white">
+                    <span id="lightbox-category" class="text-xs font-semibold text-brand-dorado uppercase tracking-wider"></span>
+                    <h3 id="lightbox-title" class="font-serif text-xl font-bold mt-1"></h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             8. SECCIÓN "SOBRE NOSOTROS"
+             ========================================== -->
+        <section id="nosotros" class="py-16 sm:py-24 bg-white border-t border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="text-brand-verde font-semibold text-sm uppercase tracking-wider block">Institucional</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-petroleo">
+                            Una mirada informada sobre nuestro país
+                        </h2>
+                        <p class="text-gray-700 leading-relaxed">
+                            Somos una organización multidisciplinaria de profesionales, docentes e investigadores comprometidos con el futuro del Perú. Desarrollamos análisis independientes para contribuir al debate público plural y de calidad.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">
+                            Nuestra misión es facilitar la comprensión de fenómenos complejos mediante un lenguaje accesible pero con rigor académico, libre de sesgos partidarios y centrado en la sostenibilidad.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="bg-brand-crema p-6 rounded-lg border border-brand-dorado/20 text-center">
+                            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-brand-petroleo text-brand-dorado flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-brand-petroleo mb-2">Evidencia</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">Análisis basados en datos contrastados e investigación de campo.</p>
+                        </div>
+
+                        <div class="bg-brand-crema p-6 rounded-lg border border-brand-dorado/20 text-center">
+                            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-brand-petroleo text-brand-dorado flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-brand-petroleo mb-2">Diálogo</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">Espacios abiertos para el intercambio plural de perspectivas.</p>
+                        </div>
+
+                        <div class="bg-brand-crema p-6 rounded-lg border border-brand-dorado/20 text-center">
+                            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-brand-petroleo text-brand-dorado flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 002 2h1.5a2.5 2.5 0 002.5-2.5V11a2 2 0 012-2h1.055"/></svg>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-brand-petroleo mb-2">Sostenibilidad</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">Compromiso con el bienestar ambiental y social del país.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             9. NEWSLETTER
+             ========================================== -->
+        <section class="py-16 bg-brand-verde text-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-4">Recibe nuestro análisis</h2>
+                <p class="text-gray-100 text-base sm:text-lg mb-8 font-light">
+                    Suscríbete para recibir nuevos artículos, investigaciones y episodios directamente en tu correo electrónico. Sin spam.
+                </p>
+
+                <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto" novalidate>
+                    <div class="flex-grow">
+                        <label for="newsletter-email" class="sr-only">Correo electrónico</label>
+                        <input type="email" id="newsletter-email" required placeholder="Ingresa tu correo electrónico..." 
+                               class="w-full px-5 py-3.5 rounded-md text-brand-oscuro placeholder-gray-500 bg-white focus:outline-none focus:ring-2 focus:ring-brand-dorado">
+                    </div>
+                    <button type="submit" class="bg-brand-dorado hover:bg-yellow-500 text-brand-petroleo font-bold px-8 py-3.5 rounded-md transition duration-200 focus:outline-none">
+                        Suscribirme
+                    </button>
+                </form>
+
+                <div id="newsletter-message" class="mt-4 text-sm font-medium hidden" role="alert"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         10. FOOTER
+         ========================================== -->
+    <footer id="contacto" class="bg-brand-petroleo text-gray-300 border-t border-white/10 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 border border-brand-dorado flex items-center justify-center font-serif font-bold text-brand-dorado">PA</div>
+                        <span class="font-serif text-xl font-bold text-white">Perú Analiza</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Plataforma independiente dedicada al estudio y difusión de asuntos socioambientales y políticos en el Perú.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-serif font-bold text-white text-base mb-4 border-b border-brand-dorado/30 pb-2 inline-block">Navegación</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#inicio" class="hover:text-brand-dorado transition">Inicio</a></li>
+                        <li><a href="#opinion" class="hover:text-brand-dorado transition">Opinión y Análisis</a></li>
+                        <li><a href="#podcasts" class="hover:text-brand-dorado transition">Podcasts</a></li>
+                        <li><a href="#multimedia" class="hover:text-brand-dorado transition">Galería Multimedia</a></li>
+                        <li><a href="#nosotros" class="hover:text-brand-dorado transition">Nosotros</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-serif font-bold text-white text-base mb-4 border-b border-brand-dorado/30 pb-2 inline-block">Categorías</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#opinion" class="hover:text-brand-dorado transition">Política e Instituciones</a></li>
+                        <li><a href="#opinion" class="hover:text-brand-dorado transition">Medio Ambiente & Agua</a></li>
+                        <li><a href="#opinion" class="hover:text-brand-dorado transition">Sociedad y Comunidad</a></li>
+                        <li><a href="#opinion" class="hover:text-brand-dorado transition">Economía Sostenible</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-serif font-bold text-white text-base mb-4 border-b border-brand-dorado/30 pb-2 inline-block">Contacto</h3>
+                    <p class="text-sm text-gray-400 mb-2">Lima, Perú</p>
+                    <a href="mailto:contacto@peruanaliza.org.pe" class="text-sm text-brand-dorado hover:underline block mb-4">contacto@peruanaliza.org.pe</a>
+                    
+                    <div class="flex space-x-3 text-gray-400">
+                        <a href="#" aria-label="Facebook Perú Analiza" class="hover:text-brand-dorado transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+                        <a href="#" aria-label="Instagram Perú Analiza" class="hover:text-brand-dorado transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="#" aria-label="LinkedIn Perú Analiza" class="hover:text-brand-dorado transition"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.762-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="border-t border-white/10 pt-8 text-center text-xs text-gray-500">
+                <p>&copy; 2026 Perú Analiza. Todos los derechos reservados. Prototipo institucional con fines educativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CARGA DE SCRIPTS JAVASCRIPT -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
